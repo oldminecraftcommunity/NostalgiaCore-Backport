@@ -111,6 +111,7 @@ class PocketMinecraftServer{
 			"enable-light-updates" => self::$ENABLE_LIGHT_UPDATES,
 			"min-block-breaking-progress" => self::$BLOCK_BREAKING_PROGRESS,
 			"limit-ack-packets" => MinecraftInterface::$LIMIT_ACKS,
+			"max-chunks-in-flight" => Player::$maxChunksInFlight,
 		], comments: [
 			"protocol" => [
 				"Change server version",
@@ -154,6 +155,10 @@ class PocketMinecraftServer{
 			"limit-ack-packets" => [
 				"Prevents players from sending too many ACK/NACK packets if enabled",
 				"Disabling this settings may result in server getting crashed/frozen if someone sends ack packet with a lot of sequences"
+			],
+			"max-chunks-in-flight" => [
+				"How many chunks can be sent to a player before the client confirms that it received them",
+				"Higher values make world loading less dependent on ping, the sending rate is still limited by --max-chunks-per-second"
 			]
 		]);
 		self::$BLOCK_BREAKING_PROGRESS = $this->extraprops->get("min-block-breaking-progress");
@@ -171,6 +176,7 @@ class PocketMinecraftServer{
 		Explosion::$enableExplosions = $this->extraprops->get("enable-explosions");
 		NetherReactorBlock::$enableReactor = $this->extraprops->get("enable-nether-reactor");
 		MinecraftInterface::$LIMIT_ACKS = $this->extraprops->get("limit-ack-packets");
+		Player::$maxChunksInFlight = max(1, (int) $this->extraprops->get("max-chunks-in-flight"));
 
 		$proto = (int) $this->extraprops->get("protocol");
 		
