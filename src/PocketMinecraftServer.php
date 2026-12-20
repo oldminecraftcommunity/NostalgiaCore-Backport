@@ -176,7 +176,7 @@ class PocketMinecraftServer{
 		Explosion::$enableExplosions = $this->extraprops->get("enable-explosions");
 		NetherReactorBlock::$enableReactor = $this->extraprops->get("enable-nether-reactor");
 		MinecraftInterface::$LIMIT_ACKS = $this->extraprops->get("limit-ack-packets");
-		Player::$maxChunksInFlight = max(1, (int) $this->extraprops->get("max-chunks-in-flight"));
+		Player::$maxChunksInQueue = max(1, (int) $this->extraprops->get("max-chunks-in-queue"));
 
 		$proto = (int) $this->extraprops->get("protocol");
 		
